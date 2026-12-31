@@ -1,0 +1,245 @@
+<style>
+  .sd-options { display: flex; flex-direction: column; gap: 1rem; }
+  .sd-preview {
+    margin-top: .85rem;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid rgba(0,0,0,.12);
+    font-family: "Segoe UI", system-ui, sans-serif;
+    box-shadow: 0 10px 28px rgba(15, 23, 42, .12);
+    display: grid;
+    grid-template-columns: 118px 1fr;
+    min-height: 190px;
+    text-align: left;
+  }
+  .sd-side { padding: 10px 9px; display: flex; flex-direction: column; gap: 5px; font-size: 8px; }
+  .sd-brand { display: flex; align-items: center; gap: 5px; font-weight: 700; font-size: 9px; margin-bottom: 8px; }
+  .sd-logo { width: 15px; height: 15px; border-radius: 4px; display: inline-flex; align-items: center; justify-content: center; color: #fff; font-size: 8px; font-weight: 800; flex-shrink: 0; }
+  .sd-nav { display: flex; align-items: center; gap: 5px; padding: 4px 5px; border-radius: 5px; opacity: .72; white-space: nowrap; }
+  .sd-nav.active { opacity: 1; font-weight: 700; }
+  .sd-dot { width: 6px; height: 6px; border-radius: 2px; background: currentColor; opacity: .55; flex-shrink: 0; }
+  .sd-main { padding: 11px 12px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .sd-topline { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .sd-title { font-size: 12px; font-weight: 700; letter-spacing: -.01em; }
+  .sd-sub { font-size: 7.5px; opacity: .62; margin-top: 1px; }
+  .sd-chips { display: flex; gap: 5px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+  .sd-chip { font-size: 7px; padding: 2.5px 6px; border-radius: 999px; border: 1px solid currentColor; opacity: .8; white-space: nowrap; }
+  .sd-status { font-size: 7px; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+  .sd-status i { width: 5px; height: 5px; border-radius: 50%; background: #F59E0B; display: inline-block; }
+  .sd-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .sd-kpi { padding: 7px 8px; border-radius: 7px; }
+  .sd-kpi b { display: block; font-size: 13px; font-weight: 700; line-height: 1.15; font-variant-numeric: tabular-nums; }
+  .sd-kpi span { font-size: 6.5px; opacity: .62; display: block; margin-bottom: 2px; }
+  .sd-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 7px; min-width: 0; }
+  .sd-panel { padding: 7px 8px; border-radius: 7px; min-width: 0; }
+  .sd-panel h6 { margin: 0 0 5px; font-size: 7px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; opacity: .65; }
+  .sd-bar-row { display: grid; grid-template-columns: 62px 1fr 26px; gap: 4px; align-items: center; font-size: 6.5px; margin-bottom: 3px; }
+  .sd-bar-row .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .sd-track { height: 4px; border-radius: 999px; overflow: hidden; }
+  .sd-fill { height: 100%; border-radius: 999px; }
+  .sd-bar-row .num { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .sd-answer { font-size: 6.5px; line-height: 1.35; }
+  .sd-answer .tag { display: inline-block; font-size: 6px; padding: 1.5px 4px; border-radius: 4px; margin-bottom: 3px; font-weight: 700; }
+  .sd-answer p { margin: 0; opacity: .72; }
+
+  /* A — Clair éditorial */
+  .sd-a { background: #F6F5F1; color: #17202A; }
+  .sd-a .sd-side { background: #FFFFFF; border-right: 1px solid #E6E3DB; color: #3A4352; }
+  .sd-a .sd-logo { background: #2457F5; }
+  .sd-a .sd-nav.active { background: #E9EEFF; color: #2457F5; }
+  .sd-a .sd-title { font-family: Georgia, "Times New Roman", serif; font-size: 14px; font-weight: 700; }
+  .sd-a .sd-kpi { background: #FFFFFF; border: 1px solid #E6E3DB; }
+  .sd-a .sd-kpi b { color: #17202A; }
+  .sd-a .sd-panel { background: #FFFFFF; border: 1px solid #E6E3DB; }
+  .sd-a .sd-track { background: #EDEBE5; }
+  .sd-a .sd-fill { background: #2457F5; }
+  .sd-a .sd-answer .tag { background: #FFF3D6; color: #8A5A00; }
+  .sd-a .sd-chip { color: #4B5563; border-color: #D9D6CE; background: #fff; }
+
+  /* B — Console sombre */
+  .sd-b { background: #0B1220; color: #E6EDF7; }
+  .sd-b .sd-side { background: #0E1729; border-right: 1px solid #1F2C44; color: #9FB0C9; }
+  .sd-b .sd-logo { background: #22D3A7; color: #06231C; }
+  .sd-b .sd-nav.active { background: #16263F; color: #7CF4D4; box-shadow: inset 2px 0 0 #22D3A7; }
+  .sd-b .sd-title { font-family: Bahnschrift, "Segoe UI", sans-serif; letter-spacing: .01em; }
+  .sd-b .sd-kpi { background: #111C30; border: 1px solid #23324D; }
+  .sd-b .sd-kpi b { color: #F2F7FF; }
+  .sd-b .sd-panel { background: #111C30; border: 1px solid #23324D; }
+  .sd-b .sd-track { background: #1E2D47; }
+  .sd-b .sd-fill { background: linear-gradient(90deg, #22D3A7, #3B82F6); }
+  .sd-b .sd-answer .tag { background: #3A2A10; color: #FBBF24; }
+  .sd-b .sd-chip { color: #9FB0C9; border-color: #2C3D5B; background: #101B2E; }
+  .sd-b .sd-status { color: #FBBF24; }
+
+  /* C — Atelier chaleureux */
+  .sd-c { background: #FAF7F1; color: #1F2A2A; }
+  .sd-c .sd-side { background: #0E3B3A; color: #D7EDE8; }
+  .sd-c .sd-logo { background: #D97706; }
+  .sd-c .sd-nav.active { background: rgba(255,255,255,.13); color: #FFFFFF; }
+  .sd-c .sd-title { font-family: Georgia, "Times New Roman", serif; color: #0E3B3A; }
+  .sd-c .sd-kpi { background: #FFFFFF; border: 1px solid #E8E0D2; border-radius: 10px; }
+  .sd-c .sd-kpi b { color: #0E3B3A; }
+  .sd-c .sd-panel { background: #FFFFFF; border: 1px solid #E8E0D2; border-radius: 10px; }
+  .sd-c .sd-track { background: #EFE7DA; }
+  .sd-c .sd-fill { background: #D97706; }
+  .sd-c .sd-answer .tag { background: #E7F3EF; color: #0F766E; }
+  .sd-c .sd-chip { color: #5B6664; border-color: #DED6C8; background: #fff; }
+  .sd-c .sd-bar-row .num { color: #0E3B3A; }
+</style>
+
+<h2>Quelle direction visuelle pour le studio BI Agent AI ?</h2>
+<p class="subtitle">
+  Trois pistes professionnelles avec le même écran (Vue d’ensemble + réponse de l’assistant sans JSON brut).
+  Clique sur celle qui te parle le plus, ou dis-le-moi dans le terminal.
+</p>
+
+<div class="options sd-options">
+
+  <div class="option" data-choice="a" onclick="toggleSelect(this)">
+    <div class="letter">A</div>
+    <div class="content">
+      <h3>Clair éditorial</h3>
+      <p>Lumineux, dense et posé : typographie éditoriale, accent bleu électrique, cartes fines.
+         Idéal pour un usage bureautique quotidien et une lecture longue des données.</p>
+      <div class="sd-preview sd-a">
+        <div class="sd-side">
+          <div class="sd-brand"><span class="sd-logo">B</span> BI Agent AI</div>
+          <div class="sd-nav"><span class="sd-dot"></span> Import</div>
+          <div class="sd-nav active"><span class="sd-dot"></span> Vue d’ensemble</div>
+          <div class="sd-nav"><span class="sd-dot"></span> Qualité</div>
+          <div class="sd-nav"><span class="sd-dot"></span> Visualisations</div>
+          <div class="sd-nav"><span class="sd-dot"></span> Experts</div>
+          <div class="sd-nav"><span class="sd-dot"></span> Assistant</div>
+          <div class="sd-status" style="margin-top:auto;color:#8A5A00"><i></i> Analyse locale</div>
+        </div>
+        <div class="sd-main">
+          <div class="sd-topline">
+            <div>
+              <div class="sd-title">Vue d’ensemble</div>
+              <div class="sd-sub">logements.csv · analyse locale</div>
+            </div>
+            <div class="sd-chips"><span class="sd-chip">CSV</span><span class="sd-chip">2 713 manquants</span></div>
+          </div>
+          <div class="sd-kpis">
+            <div class="sd-kpi"><span>LIGNES</span><b>1 200</b></div>
+            <div class="sd-kpi"><span>COLONNES</span><b>12</b></div>
+            <div class="sd-kpi"><span>MANQUANTS</span><b>2 713</b></div>
+          </div>
+          <div class="sd-grid">
+            <div class="sd-panel">
+              <h6>Valeurs manquantes par colonne</h6>
+              <div class="sd-bar-row"><span class="name">etage</span><span class="sd-track"><span class="sd-fill" style="width:100%"></span></span><span class="num">990</span></div>
+              <div class="sd-bar-row"><span class="name">surface_m2</span><span class="sd-track"><span class="sd-fill" style="width:91%"></span></span><span class="num">905</span></div>
+              <div class="sd-bar-row"><span class="name">acces_eau</span><span class="sd-track"><span class="sd-fill" style="width:48%"></span></span><span class="num">480</span></div>
+              <div class="sd-bar-row"><span class="name">nb_salles…</span><span class="sd-track"><span class="sd-fill" style="width:21%"></span></span><span class="num">209</span></div>
+              <div class="sd-bar-row"><span class="name">distance…</span><span class="sd-track"><span class="sd-fill" style="width:13%"></span></span><span class="num">129</span></div>
+            </div>
+            <div class="sd-panel sd-answer">
+              <span class="tag">REPLI LOCAL · SANS IA</span>
+              <p><b>Colonnes les plus incomplètes</b><br>étage (990), surface_m2 (905), acces_eau (480).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="option" data-choice="b" onclick="toggleSelect(this)">
+    <div class="letter">B</div>
+    <div class="content">
+      <h3>Console sombre</h3>
+      <p>Focus données, contraste maîtrisé, accents menthe et chiffres tabulaires.
+         Ambiance outil d’analyste professionnel, très confortable sur écrans larges.</p>
+      <div class="sd-preview sd-b">
+        <div class="sd-side">
+          <div class="sd-brand"><span class="sd-logo">B</span> BI Agent AI</div>
+          <div class="sd-nav"><span class="sd-dot"></span> Import</div>
+          <div class="sd-nav active"><span class="sd-dot"></span> Vue d’ensemble</div>
+          <div class="sd-nav"><span class="sd-dot"></span> Qualité</div>
+          <div class="sd-nav"><span class="sd-dot"></span> Visualisations</div>
+          <div class="sd-nav"><span class="sd-dot"></span> Experts</div>
+          <div class="sd-nav"><span class="sd-dot"></span> Assistant</div>
+          <div class="sd-status" style="margin-top:auto"><i></i> Ollama hors ligne</div>
+        </div>
+        <div class="sd-main">
+          <div class="sd-topline">
+            <div>
+              <div class="sd-title">Vue d’ensemble</div>
+              <div class="sd-sub">logements.csv · instantané local</div>
+            </div>
+            <div class="sd-chips"><span class="sd-chip">CSV</span><span class="sd-chip">Qualité 82 %</span></div>
+          </div>
+          <div class="sd-kpis">
+            <div class="sd-kpi"><span>LIGNES</span><b>1 200</b></div>
+            <div class="sd-kpi"><span>COLONNES</span><b>12</b></div>
+            <div class="sd-kpi"><span>MANQUANTS</span><b>2 713</b></div>
+          </div>
+          <div class="sd-grid">
+            <div class="sd-panel">
+              <h6>Manquants · top colonnes</h6>
+              <div class="sd-bar-row"><span class="name">etage</span><span class="sd-track"><span class="sd-fill" style="width:100%"></span></span><span class="num">990</span></div>
+              <div class="sd-bar-row"><span class="name">surface_m2</span><span class="sd-track"><span class="sd-fill" style="width:91%"></span></span><span class="num">905</span></div>
+              <div class="sd-bar-row"><span class="name">acces_eau</span><span class="sd-track"><span class="sd-fill" style="width:48%"></span></span><span class="num">480</span></div>
+              <div class="sd-bar-row"><span class="name">nb_salles…</span><span class="sd-track"><span class="sd-fill" style="width:21%"></span></span><span class="num">209</span></div>
+              <div class="sd-bar-row"><span class="name">distance…</span><span class="sd-track"><span class="sd-fill" style="width:13%"></span></span><span class="num">129</span></div>
+            </div>
+            <div class="sd-panel sd-answer">
+              <span class="tag">ANALYSE LOCALE</span>
+              <p><b>Réponse calculée</b><br>Les manques se concentrent sur étage et surface_m2.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="option" data-choice="c" onclick="toggleSelect(this)">
+    <div class="letter">C</div>
+    <div class="content">
+      <h3>Atelier chaleureux</h3>
+      <p>Identité distinctive : bleu pétrole profond, crème et accents ambre, angles plus doux.
+         Plus humain et mémorable, pensé aussi pour les particuliers et les PME.</p>
+      <div class="sd-preview sd-c">
+        <div class="sd-side">
+          <div class="sd-brand"><span class="sd-logo">B</span> BI Agent AI</div>
+          <div class="sd-nav"><span class="sd-dot"></span> Import</div>
+          <div class="sd-nav active"><span class="sd-dot"></span> Vue d’ensemble</div>
+          <div class="sd-nav"><span class="sd-dot"></span> Qualité</div>
+          <div class="sd-nav"><span class="sd-dot"></span> Visualisations</div>
+          <div class="sd-nav"><span class="sd-dot"></span> Experts</div>
+          <div class="sd-nav"><span class="sd-dot"></span> Assistant</div>
+          <div class="sd-status" style="margin-top:auto;color:#FCD34D"><i></i> Mode local</div>
+        </div>
+        <div class="sd-main">
+          <div class="sd-topline">
+            <div>
+              <div class="sd-title">Vue d’ensemble</div>
+              <div class="sd-sub">logements.csv · à vous de jouer</div>
+            </div>
+            <div class="sd-chips"><span class="sd-chip">CSV</span><span class="sd-chip">5 colonnes à compléter</span></div>
+          </div>
+          <div class="sd-kpis">
+            <div class="sd-kpi"><span>LIGNES</span><b>1 200</b></div>
+            <div class="sd-kpi"><span>COLONNES</span><b>12</b></div>
+            <div class="sd-kpi"><span>MANQUANTS</span><b>2 713</b></div>
+          </div>
+          <div class="sd-grid">
+            <div class="sd-panel">
+              <h6>Valeurs manquantes</h6>
+              <div class="sd-bar-row"><span class="name">etage</span><span class="sd-track"><span class="sd-fill" style="width:100%"></span></span><span class="num">990</span></div>
+              <div class="sd-bar-row"><span class="name">surface_m2</span><span class="sd-track"><span class="sd-fill" style="width:91%"></span></span><span class="num">905</span></div>
+              <div class="sd-bar-row"><span class="name">acces_eau</span><span class="sd-track"><span class="sd-fill" style="width:48%"></span></span><span class="num">480</span></div>
+              <div class="sd-bar-row"><span class="name">nb_salles…</span><span class="sd-track"><span class="sd-fill" style="width:21%"></span></span><span class="num">209</span></div>
+              <div class="sd-bar-row"><span class="name">distance…</span><span class="sd-track"><span class="sd-fill" style="width:13%"></span></span><span class="num">129</span></div>
+            </div>
+            <div class="sd-panel sd-answer">
+              <span class="tag">RÉPONSE LOCALE</span>
+              <p><b>Vos colonnes à traiter</b><br>etage, surface_m2 et acces_eau concentrent l’essentiel.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
